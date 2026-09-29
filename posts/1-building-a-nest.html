@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Building a Nest: My Desire for Marriage and Babies — Minh-Hieu Nguyen</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #1a1a2e;
+  --paper: #faf9f6;
+  --cream: #f3f0e8;
+  --accent: #8b2500;
+  --accent-light: #c4560a;
+  --muted: #6b6b7b;
+  --border: #d4d0c8;
+  --shadow: rgba(26, 26, 46, 0.08);
+  --sage: #4a6741;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Source Sans 3', Georgia, serif;
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+  font-size: 17px;
+  -webkit-font-smoothing: antialiased;
+}
+
+p { text-align: justify; }
+
+/* ─── NAVIGATION ─── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(250, 249, 246, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  transition: box-shadow 0.3s;
+}
+
+nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
+
+.nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.nav-logo span { color: var(--accent); }
+
+.nav-links { display: flex; gap: 32px; list-style: none; }
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: color 0.25s;
+  position: relative;
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: -4px; left: 0;
+  width: 0; height: 2px;
+  background: var(--accent);
+  transition: width 0.3s ease;
+}
+
+.nav-links a:hover { color: var(--accent); }
+.nav-links a:hover::after { width: 100%; }
+.nav-links a.active { color: var(--accent); }
+.nav-links a.active::after { width: 100%; }
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 4px;
+}
+
+.hamburger span { width: 24px; height: 2px; background: var(--ink); transition: 0.3s; }
+
+/* ─── ARTICLE HEADER ─── */
+.article-header {
+  padding: 140px 40px 0;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+.article-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 0.88rem;
+  font-weight: 600;
+  margin-bottom: 40px;
+  transition: color 0.25s;
+}
+
+.article-back:hover { color: var(--accent); }
+
+.article-back svg { transition: transform 0.25s; }
+.article-back:hover svg { transform: translateX(-4px); }
+
+.article-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: rgba(139,37,0,0.08);
+  color: var(--accent);
+  margin-bottom: 20px;
+}
+
+.article-header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 0;
+}
+
+.article-meta-item {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.article-meta-divider {
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--border);
+}
+
+/* ─── ARTICLE COVER ─── */
+.article-cover {
+  max-width: 760px;
+  margin: 48px auto;
+  height: 320px;
+  border-radius: 12px;
+  overflow: hidden;
+  position: relative;
+  background: linear-gradient(135deg, #1a2e1a 0%, #2e2a1a 30%, #3d2e10 60%, #8b6500 100%);
+}
+
+.article-cover-pattern {
+  position: absolute;
+  inset: 0;
+  opacity: 0.08;
+  background-image: 
+    radial-gradient(circle at 15% 40%, white 1px, transparent 1px),
+    radial-gradient(circle at 85% 25%, white 1px, transparent 1px),
+    radial-gradient(circle at 50% 75%, white 1px, transparent 1px),
+    radial-gradient(circle at 30% 90%, white 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+.article-cover-text {
+  position: absolute;
+  bottom: 40px;
+  left: 40px;
+  right: 40px;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.8rem;
+  font-weight: 600;
+  font-style: italic;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.3;
+}
+
+/* ─── ARTICLE BODY ─── */
+.article-body {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+.article-body p {
+  margin-bottom: 28px;
+  font-size: 1.08rem;
+  line-height: 1.9;
+}
+
+.article-body p:first-of-type::first-letter {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 4rem;
+  float: left;
+  line-height: 0.75;
+  margin-right: 10px;
+  margin-top: 8px;
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.article-body p em {
+  color: var(--muted);
+  font-style: italic;
+}
+
+.article-body p strong {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.article-highlight {
+  border-left: 3px solid var(--accent);
+  padding: 24px 28px;
+  margin: 40px 0;
+  background: var(--cream);
+  border-radius: 0 8px 8px 0;
+}
+
+.article-highlight p {
+  margin-bottom: 0 !important;
+  font-size: 1.05rem;
+  color: var(--ink);
+  font-style: italic;
+  line-height: 1.8;
+}
+
+.article-separator {
+  text-align: center;
+  margin: 48px 0;
+  color: var(--border);
+  font-size: 1.4rem;
+  letter-spacing: 12px;
+}
+
+.article-pullquote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  font-weight: 600;
+  font-style: italic;
+  color: var(--accent);
+  text-align: center;
+  padding: 40px 20px;
+  margin: 48px 0;
+  line-height: 1.4;
+  position: relative;
+}
+
+.article-pullquote::before,
+.article-pullquote::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 1.5px;
+  background: var(--accent);
+  margin: 0 auto 20px;
+  opacity: 0.4;
+}
+
+.article-pullquote::after { margin: 20px auto 0; }
+
+/* ─── ARTICLE FOOTER ─── */
+.article-end {
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 0 40px 80px;
+}
+
+.article-end-divider {
+  height: 1px;
+  background: var(--border);
+  margin-bottom: 40px;
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.article-author-avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cream);
+  border: 2px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--accent);
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.article-author-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.article-author-info h4 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+}
+
+.article-author-info p {
+  font-size: 0.88rem;
+  color: var(--muted);
+}
+
+.article-nav {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.article-nav a {
+  padding: 16px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.25s;
+  flex: 1;
+}
+
+.article-nav a:hover {
+  border-color: var(--accent);
+  background: rgba(139,37,0,0.02);
+}
+
+.article-nav-label {
+  font-size: 0.78rem;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.article-nav-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.article-nav .next { text-align: right; }
+
+/* ─── FOOTER ─── */
+footer {
+  background: var(--ink);
+  color: rgba(255,255,255,0.5);
+  padding: 48px 40px;
+  text-align: center;
+}
+
+.footer-inner { max-width: 1100px; margin: 0 auto; }
+
+.footer-social {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 24px;
+}
+
+.footer-social a {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(255,255,255,0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(255,255,255,0.5);
+  text-decoration: none;
+  transition: all 0.3s;
+  font-size: 0.9rem;
+}
+
+.footer-social a:hover {
+  border-color: var(--accent-light);
+  color: white;
+  background: rgba(139,37,0,0.3);
+}
+
+footer p { font-size: 0.85rem; line-height: 1.6; }
+footer a { color: rgba(255,255,255,0.7); text-decoration: none; }
+footer a:hover { color: white; }
+
+/* ─── ANIMATIONS ─── */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeUp 0.7s ease forwards;
+}
+
+.fade-in-delay { animation-delay: 0.15s; }
+.fade-in-delay-2 { animation-delay: 0.3s; }
+
+@keyframes fadeUp {
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .article-header h1 { font-size: 2.4rem; }
+  .article-cover { height: 240px; margin: 36px 20px; }
+  .article-cover-text { font-size: 1.3rem; bottom: 24px; left: 24px; right: 24px; }
+  .article-pullquote { font-size: 1.3rem; }
+}
+
+@media (max-width: 640px) {
+  .article-header { padding: 100px 20px 0; }
+  .article-body { padding: 0 20px 60px; }
+  .article-end { padding: 0 20px 60px; }
+  .article-header h1 { font-size: 2rem; }
+  .article-cover { height: 200px; }
+  .article-cover-text { font-size: 1.1rem; bottom: 20px; left: 20px; right: 20px; }
+  .article-body p { font-size: 1rem; }
+  .nav-inner { padding: 0 20px; }
+  .nav-links { display: none; }
+  .hamburger { display: flex; }
+
+  nav.menu-open .nav-links {
+    display: flex;
+    flex-direction: column;
+    position: absolute;
+    top: 64px; left: 0; right: 0;
+    background: var(--paper);
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+    gap: 16px;
+  }
+
+  .article-nav { flex-direction: column; }
+  .article-nav .next { text-align: left; }
+  .article-meta { flex-wrap: wrap; gap: 12px; }
+}
+</style>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HYB8TEF6MT"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HYB8TEF6MT');
+</script>
+</head>
+<body>
+
+<!-- ─── NAVIGATION ─── -->
+<nav id="navbar">
+  <div class="nav-inner">
+    <a href="../index.html" class="nav-logo">Minh<span>-</span>Hieu</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="../index.html#about">About</a></li>
+      <li><a href="../research.html">Research</a></li>
+      <li><a href="../publications.html">Publications</a></li>
+      <li><a href="../cv.html">CV</a></li>
+      <li><a href="../blog.html" class="active">Blog</a></li>
+      <li><a href="../index.html#contact">Contact</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- ─── ARTICLE HEADER ─── -->
+<header class="article-header fade-in">
+  <a href="../blog.html" class="article-back">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+    Back to all posts
+  </a>
+  <span class="article-tag">Personal</span>
+  <h1>Building a Nest: My Desire for Marriage and Babies</h1>
+  <div class="article-meta">
+    <span class="article-meta-item">Minh-Hieu Nguyen</span>
+    <span class="article-meta-divider"></span>
+    <span class="article-meta-item">September 2025</span>
+    <span class="article-meta-divider"></span>
+    <span class="article-meta-item">8 min read</span>
+  </div>
+</header>
+
+<!-- ─── COVER IMAGE ─── -->
+<div class="article-cover fade-in fade-in-delay">
+  <div class="article-cover-pattern"></div>
+  <div class="article-cover-text">"Death is not the end of life, but being forgotten."</div>
+</div>
+
+<!-- ─── ARTICLE BODY ─── -->
+<article class="article-body fade-in fade-in-delay-2">
+
+  <p>I remember when I was young, I encountered a question in a book: <em>"What is the meaning of life?"</em> Each person at different stages will have different perspectives on this question, and it seems to be a difficult question to explain in philosophy.</p>
+
+  <p>I remember that this question was too profound for me at that time. Now I have orbited the sun 24 times, and the answer is still not entirely clear, but it seems I have understood more about <strong>the meaning of my own life.</strong></p>
+
+  <p>From elementary school to university, to graduate studies and entering the workforce, I have accumulated many things: PDF documents, numerous software installation packages, thousands of lines of code, accounts on major platforms, a personal blog that I've nurtured but haven't made public, photos capturing every detail of my life, a hard drive full of data, several valuable electronic devices, and some hard-earned money.</p>
+
+  <div class="article-highlight">
+    <p>The accumulation of these numbers and materials is proof of my existence in this world. These are traces of years of diligent work, achievements of youth and sweat and tears.</p>
+  </div>
+
+  <p>But I often wonder: If one day I pass away, where will these things go? Who will inherit them? Who will understand the stories and values behind them? Or will they just be considered useless and disappear over time?</p>
+
+  <p>If that's the case, I would feel very regretful. The value we create should have the ability to be sustained. In the vast universe, Earth is the only place we know where life flourishes, and on this blue planet, <strong>the connection and inheritance between people is the best way to fight against loneliness.</strong></p>
+
+  <div class="article-separator">· · ·</div>
+
+  <p>Some people say that you can spend all your money, sell all your belongings, and live a carefree life. Isn't that enough?</p>
+
+  <p>Yes, that's fine too, and many people nowadays think this way, but there are still deeper issues behind this choice. That is, when all the wealth, knowledge, and values I have accumulated flow into society and are enjoyed by others, and all benefits are reaped by others, I can't help but ask myself: <strong>What have I strived for in this life?</strong></p>
+
+  <p>Everything I create ultimately goes to a stranger, while my bloodline disappears without a trace through the years. This is not just a material loss, but also <strong>a break in spiritual and cultural inheritance.</strong></p>
+
+  <div class="article-pullquote">
+    I choose to leave more assets to my descendants. Property ownership belongs to me, and I can decide who it belongs to.
+  </div>
+
+  <p>Inheritance between generations is my preference, not a rule that everyone must follow. I acknowledge the importance of public interest and social equity, but my top priority is <strong>my family.</strong></p>
+
+  <p>My children are not my tools; they have the right to make their own decisions. I provide them with resources without any obligation of inheritance or career arrangements. I also don't expect strangers to agree with my preferences.</p>
+
+  <p>If they ultimately don't take over, I will accept the consequences, but while I can still influence them, I will prioritize investing my time, money, and opportunities in them — this is my definition and practice of <em>"inheritance."</em></p>
+
+  <div class="article-separator">· · ·</div>
+
+  <p>I'm talking about resource allocation, not evaluating the value of bloodlines. I hope my legacy can be passed down to those who carry my genes. This is not just about passing down material wealth; <strong>it's the aspiration to continue life.</strong></p>
+
+  <p>When I look into the eyes of children, I see myself reflected in their eyes. When I teach them life's truths, I feel the intellectual legacy. When I pass on precious collections to them, I feel the continuation of history. This continuation is not just simple reproduction, but also leaves <strong>a unique mark in the flow of time.</strong></p>
+
+  <div class="article-highlight">
+    <p>Perhaps in the eyes of others, this is a selfish idea, but I would rather admit this selfishness than let all the lifelong efforts I've accumulated turn to smoke.</p>
+  </div>
+
+  <p>I believe that deep down, everyone has this desire — hoping that their existence can continue to influence the world in some form, even if that influence is insignificant, even when they are no longer here.</p>
+
+  <p>For me, nothing is more meaningful than seeing my children inherit and develop my values and legacy.</p>
+
+  <div class="article-separator">· · ·</div>
+
+  <p>Some people also say, what if your children don't inherit your assets and lose them in the future?</p>
+
+  <p>This situation does exist. I cannot guarantee that my children will cherish everything I cherish, that they will have their own values and life choices. Nevertheless, I still think <strong>this possibility of leaving a legacy is worthwhile.</strong></p>
+
+  <p>If I educate my children with all my heart and communicate sincerely, they will understand what these objects and values mean to me. I don't want to force my children to accept everything I do, but I hope they can understand the stories and emotions hidden behind those things.</p>
+
+  <p>Even if only a small part of my legacy remains, it's still better than it disappearing completely. My children may not have my entire collection, but they may remember a story I told, or inherit a way of working from me.</p>
+
+  <div class="article-pullquote">
+    It's like planting a seed. I don't know for sure how it will sprout, but if I don't plant it, there will never be sweet fruit.
+  </div>
+
+  <p>If I stay, at least I have a foundation for legacy. If I don't stay, there will be no hope left.</p>
+
+  <p>Some people say that you don't necessarily have to pass on your legacy through children, but I only want those who carry my genes to pass on my values and legacy.</p>
+
+  <p>As a selfish person, I don't want to impose my life philosophy on everyone. I'm just thinking about a personal question: <strong>why do I want to get married and have children?</strong></p>
+
+  <p>The answer is very simple — <strong>inheritance and companionship.</strong> Inheritance is not just the continuation of my genes; it's also the values, creations, and everything I have painstakingly accumulated throughout my life. Companionship is not just me giving love and care unilaterally; it's having someone witness my journey and move forward with me through the vast flow of time. That's all it takes.</p>
+
+  <div class="article-highlight">
+    <p>As the movie "Coco" conveyed, death is not the end of life, but being forgotten. When we have family, children, and legacy, our stories, values, and marks will continue to exist in this world and will not be submerged by the flow of time.</p>
+  </div>
+
+</article>
+
+<!-- ─── ARTICLE FOOTER ─── -->
+<div class="article-end">
+  <div class="article-end-divider"></div>
+
+  <div class="article-author">
+    <div class="article-author-avatar">
+      <img src="../images/profile.jpg" alt="Minh-Hieu Nguyen"
+           onerror="this.style.display='none'; this.parentElement.textContent='MH';">
+    </div>
+    <div class="article-author-info">
+      <h4>Minh-Hieu Nguyen</h4>
+      <p>Researcher at VNU-University of Engineering and Technology. Writing about physics, work-life balance, and the human side of science.</p>
+    </div>
+  </div>
+
+  <div class="article-nav">
+    <a href="3-arrott-plots-guide.html">
+      <div class="article-nav-label">← Previous</div>
+      <div class="article-nav-title">Understanding Arrott Plots: A Practical Guide</div>
+    </a>
+    <a href="../blog.html" class="next">
+      <div class="article-nav-label">All Posts →</div>
+      <div class="article-nav-title">Back to Blog</div>
+    </a>
+  </div>
+</div>
+
+<!-- ─── FOOTER ─── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-social">
+      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar">GS</a>
+      <a href="https://orcid.org/my-orcid?orcid=0009-0009-7243-8101" title="ORCID">ID</a>
+      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate">RG</a>
+      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn">in</a>
+      <a href="https://github.com/HieuNguyenHUS" title="GitHub">GH</a>
+    </div>
+    <p>&copy; 2026 Minh-Hieu Nguyen. VNU-University of Engineering and Technology.</p>
+    <p style="margin-top:8px; font-size: 0.8rem;">Last updated: April 2026</p>
+  </div>
+</footer>
+
+<script>
+const nav = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 20);
+});
+
+const hamburger = document.getElementById('hamburger');
+hamburger.addEventListener('click', () => {
+  nav.classList.toggle('menu-open');
+});
+
+document.querySelectorAll('.nav-links a').forEach(link => {
+  link.addEventListener('click', () => nav.classList.remove('menu-open'));
+});
+</script>
+</body>
+</html>
