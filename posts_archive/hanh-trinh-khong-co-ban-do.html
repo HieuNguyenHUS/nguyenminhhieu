@@ -347,6 +347,17 @@ footer {
   font-size: 0.8rem; font-weight: 500;
   transition: color 0.25s;
 }
+.footer-social a img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+.footer-social a:hover img { opacity: 1; }
+
 .footer-social a:hover { color: var(--accent); }
 
 footer p {
@@ -549,11 +560,11 @@ footer p {
 <footer>
   <div class="footer-inner">
     <div class="footer-social">
-      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar">GS</a>
-      <a href="https://orcid.org/my-orcid?orcid=0009-0009-7243-8101" title="ORCID">ID</a>
-      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate">RG</a>
-      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn">in</a>
-      <a href="https://github.com/HieuNguyenHUS" title="GitHub">GH</a>
+      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar" aria-label="Google Scholar"><img src="../images/logo/scholar.png" alt="Google Scholar"></a>
+      <a href="https://orcid.org/0009-0009-7243-8101" title="ORCID" aria-label="ORCID"><img src="../images/logo/orcid.png" alt="ORCID"></a>
+      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate" aria-label="ResearchGate"><img src="../images/logo/researchgate.png" alt="ResearchGate"></a>
+      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn" aria-label="LinkedIn"><img src="../images/logo/linkedin.png" alt="LinkedIn"></a>
+      <a href="https://github.com/HieuNguyenHUS" title="GitHub" aria-label="GitHub"><img src="../images/logo/github.png" alt="GitHub"></a>
     </div>
     <p>&copy; 2026 Minh-Hieu Nguyen. VNU-University of Engineering and Technology.</p>
     <p style="margin-top:8px; font-size: 0.8rem;">Last updated: June 2026</p>

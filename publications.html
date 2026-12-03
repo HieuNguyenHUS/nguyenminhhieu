@@ -330,6 +330,7 @@ nav.scrolled { box-shadow: 0 2px 20px var(--shadow); }
 
 .badge-journal { background: rgba(139,37,0,0.08); color: var(--accent); }
 .badge-conference { background: rgba(184,134,11,0.1); color: var(--gold); }
+.badge-award { background: rgba(184,134,11,0.18); color: var(--gold); border: 1px solid var(--gold); }
 .badge-preprint { background: rgba(107,107,123,0.1); color: var(--muted); }
 
 .pub-citations {
@@ -402,6 +403,17 @@ footer {
   transition: all 0.3s;
   font-size: 0.9rem;
 }
+
+.footer-social a img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+.footer-social a:hover img { opacity: 1; }
 
 .footer-social a:hover {
   border-color: var(--accent-light);
@@ -504,15 +516,15 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
 
     <div class="pub-stats">
       <div class="pub-stat">
-        <span class="pub-stat-number" id="totalPubs">7</span>
+        <span class="pub-stat-number" id="totalPubs">8</span>
         <span class="pub-stat-label">Publications</span>
       </div>
       <div class="pub-stat">
-        <span class="pub-stat-number">7</span>
+        <span class="pub-stat-number">30</span>
         <span class="pub-stat-label">Citations</span>
       </div>
       <div class="pub-stat">
-        <span class="pub-stat-number">2</span>
+        <span class="pub-stat-number">3</span>
         <span class="pub-stat-label">h-index</span>
       </div>
       <div class="pub-stat">
@@ -551,13 +563,14 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
     <h2 class="pub-year-heading">2026</h2>
     <div class="pub-year-divider"></div>
 
-    <div class="pub-item" data-type="journal" data-year="2026" data-citations="0">
+    <div class="pub-item" data-type="journal" data-year="2026" data-citations="1">
       <div class="pub-info">
         <h4>Magnetocaloric properties and Griffiths-phase behavior in Fe-doped Nd<sub>0.6</sub>Sr<sub>0.4</sub>MnO<sub>3</sub> manganites with short-range magnetic correlations</h4>
         <div class="pub-authors">KTH My, <strong>NM Hieu</strong>, LV Cuong, TD Thanh, DH Manh, BN Yahya, TV Manh, ...</div>
         <div class="pub-journal">Journal of Magnetism and Magnetic Materials 655, 174319</div>
         <div class="pub-meta">
           <span class="pub-badge badge-journal">Journal Article</span>
+          <span class="pub-citations">📖 1 citation</span>
         </div>
       </div>
       <div class="pub-links">
@@ -565,18 +578,33 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
       </div>
     </div>
 
-    <div class="pub-item" data-type="journal" data-year="2026" data-citations="1">
+    <div class="pub-item" data-type="journal" data-year="2026" data-citations="6">
       <div class="pub-info">
         <h4>Critical behavior and magnetocaloric properties of Nd<sub>0.7</sub>Sr<sub>0.3</sub>MnO<sub>3</sub> nanoparticles</h4>
         <div class="pub-authors">TL Phan, DN Petrov, <strong>NM Hieu</strong>, KTH My, HA Tam, VN Thuc, NH Nam, ...</div>
         <div class="pub-journal">Ceramics International, 2026</div>
         <div class="pub-meta">
           <span class="pub-badge badge-journal">Journal Article</span>
-          <span class="pub-citations">📖 1 citation</span>
+          <span class="pub-citations">📖 6 citations</span>
         </div>
       </div>
       <div class="pub-links">
         <a href="https://scholar.google.com/citations?view_op=view_citation&hl=vi&user=bewbBNgAAAAJ&citation_for_view=bewbBNgAAAAJ:u5HHmVD_uO8C" class="pub-link" target="_blank">Scholar</a>
+      </div>
+    </div>
+
+    <div class="pub-item" data-type="conference" data-year="2026" data-citations="0">
+      <div class="pub-info">
+        <h4>The Generalization Gap: Rethinking Machine-Learned Magnetocaloric Prediction in Perovskite-type Manganites</h4>
+        <div class="pub-authors"><strong>NM Hieu</strong>, BN Yahya, TV Manh, TL Phan</div>
+        <div class="pub-journal">The 9th International Symposium on Frontiers in Materials Science (FMS 2026), Hanoi, 8–11 November 2026 — Poster P-T-03, p. 325</div>
+        <div class="pub-meta">
+          <span class="pub-badge badge-conference">Conference</span>
+          <span class="pub-badge badge-award">🏆 Bronze Poster Award</span>
+        </div>
+      </div>
+      <div class="pub-links">
+        <a href="https://fms2026.vn/" class="pub-link" target="_blank">FMS 2026</a>
       </div>
     </div>
   </div>
@@ -586,14 +614,14 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
     <h2 class="pub-year-heading">2025</h2>
     <div class="pub-year-divider"></div>
 
-    <div class="pub-item" data-type="journal" data-year="2025" data-citations="4">
+    <div class="pub-item" data-type="journal" data-year="2025" data-citations="15">
       <div class="pub-info">
         <h4>High-performance supercapacitors from composites derived from recycled alkaline batteries</h4>
         <div class="pub-authors">TTT Vuong, V Van Thang, TN Tran, <strong>NM Hieu</strong>, PL Nguyen, TVB Phung</div>
         <div class="pub-journal">Scientific Reports 15 (1), 41600</div>
         <div class="pub-meta">
           <span class="pub-badge badge-journal">Journal Article</span>
-          <span class="pub-citations">📖 4 citations</span>
+          <span class="pub-citations">📖 15 citations</span>
         </div>
       </div>
       <div class="pub-links">
@@ -601,14 +629,14 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
       </div>
     </div>
 
-    <div class="pub-item" data-type="journal" data-year="2025" data-citations="2">
+    <div class="pub-item" data-type="journal" data-year="2025" data-citations="8">
       <div class="pub-info">
         <h4>Enhanced sodium-ion intercalation and migration in boron/carbon-doped WS<sub>2</sub>/graphene bilayers: insights from electronic structure calculations</h4>
         <div class="pub-authors">TN Tran, NH Son, <strong>NM Hieu</strong>, TT Nguyen, Y Kawazoe, LH Duc, MT Dang, ...</div>
         <div class="pub-journal">RSC Advances 15 (30), 24575–24587</div>
         <div class="pub-meta">
           <span class="pub-badge badge-journal">Journal Article</span>
-          <span class="pub-citations">📖 2 citations</span>
+          <span class="pub-citations">📖 8 citations</span>
         </div>
       </div>
       <div class="pub-links">
@@ -670,14 +698,14 @@ footer p { font-size: 0.85rem; line-height: 1.6; }
 <footer>
   <div class="footer-inner">
     <div class="footer-social">
-      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar">GS</a>
-      <a href="https://orcid.org/my-orcid?orcid=0009-0009-7243-8101" title="ORCID">ID</a>
-      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate">RG</a>
-      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn">in</a>
-      <a href="https://github.com/HieuNguyenHUS" title="GitHub">GH</a>
+      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar" aria-label="Google Scholar"><img src="images/logo/scholar.png" alt="Google Scholar"></a>
+      <a href="https://orcid.org/0009-0009-7243-8101" title="ORCID" aria-label="ORCID"><img src="images/logo/orcid.png" alt="ORCID"></a>
+      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate" aria-label="ResearchGate"><img src="images/logo/researchgate.png" alt="ResearchGate"></a>
+      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn" aria-label="LinkedIn"><img src="images/logo/linkedin.png" alt="LinkedIn"></a>
+      <a href="https://github.com/HieuNguyenHUS" title="GitHub" aria-label="GitHub"><img src="images/logo/github.png" alt="GitHub"></a>
     </div>
     <p>&copy; 2026 Minh-Hieu Nguyen. VNU-University of Engineering and Technology.</p>
-    <p style="margin-top:8px; font-size: 0.8rem;">Last updated: June 2026</p>
+    <p style="margin-top:8px; font-size: 0.8rem;">Last updated: December 2026</p>
   </div>
 </footer>
 

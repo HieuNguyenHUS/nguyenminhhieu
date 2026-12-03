@@ -921,6 +921,17 @@ footer {
   font-size: 0.9rem;
 }
 
+.footer-social a img {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  display: block;
+  opacity: 0.75;
+  transition: opacity 0.3s;
+}
+
+.footer-social a:hover img { opacity: 1; }
+
 .footer-social a:hover {
   border-color: var(--accent-light);
   color: white;
@@ -1156,6 +1167,7 @@ footer a:hover { color: white; }
         </div>
         <div class="pub-links">
           <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" class="pub-link" target="_blank">Scholar</a>
+          <span class="pub-link" style="background: rgba(74,103,65,0.08); color: var(--sage); border-color: var(--sage);">1 citation</span>
         </div>
       </div>
 
@@ -1169,7 +1181,7 @@ footer a:hover { color: white; }
         </div>
         <div class="pub-links">
           <a href="https://scholar.google.com/citations?view_op=view_citation&hl=vi&user=bewbBNgAAAAJ&citation_for_view=bewbBNgAAAAJ:u5HHmVD_uO8C" class="pub-link" target="_blank">Scholar</a>
-          <span class="pub-link" style="background: rgba(74,103,65,0.08); color: var(--sage); border-color: var(--sage);">1 citation</span>
+          <span class="pub-link" style="background: rgba(74,103,65,0.08); color: var(--sage); border-color: var(--sage);">6 citations</span>
         </div>
       </div>
 
@@ -1183,7 +1195,7 @@ footer a:hover { color: white; }
         </div>
         <div class="pub-links">
           <a href="https://scholar.google.com/citations?view_op=view_citation&hl=vi&user=bewbBNgAAAAJ&citation_for_view=bewbBNgAAAAJ:d1gkVwhDpl0C" class="pub-link" target="_blank">Scholar</a>
-          <span class="pub-link" style="background: rgba(74,103,65,0.08); color: var(--sage); border-color: var(--sage);">4 citations</span>
+          <span class="pub-link" style="background: rgba(74,103,65,0.08); color: var(--sage); border-color: var(--sage);">15 citations</span>
         </div>
       </div>
     </div>
@@ -1268,6 +1280,30 @@ footer a:hover { color: white; }
     <div class="section-desc">Sharing insights, research progress, and reflections on condensed matter physics.</div>
 
     <div class="blog-grid">
+      <a href="posts/22-abo3-perovskite-manganites.html" class="blog-card">
+        <div class="blog-thumb blog-thumb-1">
+          <div class="blog-thumb-pattern"></div>
+          <span class="blog-thumb-label">Tutorial</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">August 2026</div>
+          <h3>Inside the Perovskite: Structure, Crystal Field, and Double Exchange in Manganites</h3>
+          <p>Structure, crystal field, and double exchange — what actually happens inside the manganite powder that magnetizes near 220 K.</p>
+          <span class="blog-read-more">Read more →</span>
+        </div>
+      </a>
+      <a href="posts/21-schnet-message-passing.html" class="blog-card">
+        <div class="blog-thumb blog-thumb-2">
+          <div class="blog-thumb-pattern"></div>
+          <span class="blog-thumb-label">Tutorial</span>
+        </div>
+        <div class="blog-body">
+          <div class="blog-date">August 2026</div>
+          <h3>How SchNet Actually Works: Message Passing for Molecules</h3>
+          <p>Radial basis functions, continuous-filter convolutions, and interaction blocks — the post I needed back when I trained these models without understanding them.</p>
+          <span class="blog-read-more">Read more →</span>
+        </div>
+      </a>
       <a href="posts/14-dose-four-times-a-day.html" class="blog-card">
         <div class="blog-thumb blog-thumb-plum">
           <div class="blog-thumb-pattern"></div>
@@ -1277,30 +1313,6 @@ footer a:hover { color: white; }
           <div class="blog-date">June 2026</div>
           <h3>A Dose, Four Times a Day</h3>
           <p>Four small ways my body has of leaning in close and saying: this one matters, hold onto it. A reflection on D.O.S.E. — and the quiet moments of being alive we so often walk past.</p>
-          <span class="blog-read-more">Read more →</span>
-        </div>
-      </a>
-      <a href="posts/4-your-body-has-been-screaming.html" class="blog-card">
-        <div class="blog-thumb blog-thumb-plum">
-          <div class="blog-thumb-pattern"></div>
-          <span class="blog-thumb-label">Personal</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">April 2026</div>
-          <h3>Your Body Has Been Screaming. But Are You Listening?</h3>
-          <p>A raw reflection on burnout, the illusion of productivity, and the moment I realized no success is worth it if you're not healthy enough to enjoy it.</p>
-          <span class="blog-read-more">Read more →</span>
-        </div>
-      </a>
-      <a href="blog.html" class="blog-card">
-        <div class="blog-thumb blog-thumb-1">
-          <div class="blog-thumb-pattern"></div>
-          <span class="blog-thumb-label">Tutorial</span>
-        </div>
-        <div class="blog-body">
-          <div class="blog-date">March 2026</div>
-          <h3>Understanding Arrott Plots: A Practical Guide for Experimentalists</h3>
-          <p>A step-by-step walkthrough of modified Arrott plots for determining the order of magnetic phase transitions and extracting critical exponents.</p>
           <span class="blog-read-more">Read more →</span>
         </div>
       </a>
@@ -1339,7 +1351,7 @@ footer a:hover { color: white; }
               <div class="cm-value">View Profile</div>
             </div>
           </a>
-          <a href="https://orcid.org/my-orcid?orcid=0009-0009-7243-8101" class="contact-method">
+          <a href="https://orcid.org/0009-0009-7243-8101" class="contact-method">
             <div class="contact-method-icon">🔬</div>
             <div class="contact-method-text">
               <div class="cm-label">ORCID</div>
@@ -1383,14 +1395,14 @@ footer a:hover { color: white; }
 <footer>
   <div class="footer-inner">
     <div class="footer-social">
-      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar">GS</a>
-      <a href="https://orcid.org/my-orcid?orcid=0009-0009-7243-8101" title="ORCID">ID</a>
-      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate">RG</a>
-      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn">in</a>
-      <a href="https://github.com/HieuNguyenHUS" title="GitHub">GH</a>
+      <a href="https://scholar.google.com/citations?user=bewbBNgAAAAJ&hl=vi" title="Google Scholar" aria-label="Google Scholar"><img src="images/logo/scholar.png" alt="Google Scholar"></a>
+      <a href="https://orcid.org/0009-0009-7243-8101" title="ORCID" aria-label="ORCID"><img src="images/logo/orcid.png" alt="ORCID"></a>
+      <a href="https://www.researchgate.net/profile/Hieu-Nguyen-298" title="ResearchGate" aria-label="ResearchGate"><img src="images/logo/researchgate.png" alt="ResearchGate"></a>
+      <a href="https://www.linkedin.com/in/minh-hi%E1%BA%BFu-nguy%E1%BB%85n-29b676158/" title="LinkedIn" aria-label="LinkedIn"><img src="images/logo/linkedin.png" alt="LinkedIn"></a>
+      <a href="https://github.com/HieuNguyenHUS" title="GitHub" aria-label="GitHub"><img src="images/logo/github.png" alt="GitHub"></a>
     </div>
     <p>&copy; 2026 Minh-Hieu Nguyen. VNU-University of Engineering and Technology.</p>
-    <p style="margin-top:8px; font-size: 0.8rem;">Last updated: May 2026</p>
+    <p style="margin-top:8px; font-size: 0.8rem;">Last updated: December 2026</p>
   </div>
 </footer>
 
